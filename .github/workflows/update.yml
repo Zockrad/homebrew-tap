@@ -12,10 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          export GNUPGHOME=$(mktemp -d)
+          GNUPGHOME=$(mktemp -d)
+          export GNUPGHOME
           gpg --batch --import zockrad.asc
           python3 update.py
-          git add Casks
+          if ! compgen -G "Casks/*.rb" >/dev/null; then exit 0; fi
+          git add -A -- Casks
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update Zockrad casks from signed channel manifests'
           git push origin HEAD:main

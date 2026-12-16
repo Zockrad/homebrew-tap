@@ -20,7 +20,7 @@ def read(channel):
             with urlopen(url, timeout=30) as data:
                 path.write_bytes(data.read())
         except HTTPError as e:
-            if channel == 'stable' and e.code == 404:
+            if e.code == 404:
                 return None
             raise
         sig = path.with_suffix('.json.asc')
@@ -69,7 +69,8 @@ end
 
 alpha = read('alpha')
 stable = read('stable')
-render('zockrad@alpha', alpha)
+if alpha:
+    render('zockrad@alpha', alpha)
 default = Path('Casks/zockrad.rb')
-if stable or not default.exists() or '-alpha.' in default.read_text():
+if stable or (alpha and (not default.exists() or '-alpha.' in default.read_text())):
     render('zockrad', stable or alpha)
