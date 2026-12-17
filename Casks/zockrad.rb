@@ -1,8 +1,8 @@
 cask "zockrad" do
   arch arm: "arm64", intel: "amd64"
-  version "0.0.0-alpha.60"
-  sha256 arm:   "5f111a47c31187b239973abbbcb95f1831e8b7b67c170eea8b4f3eb9426b59cb",
-         intel: "c9ef32e2f1c27fe83642013b70f6268048e47866a8f3030c6e8c50f6724fbf41"
+  version "0.0.0-alpha.63"
+  sha256 arm:   "a8a032c9f059883addb5b6897fea60db0c3b91abb91df00430709e0a22309842",
+         intel: "5d075a2d75e8ea10882ec9edc3ac1553ecf5d9971c2795931cdb32095160cb5a"
 
   url "https://github.com/Zockrad/Zockrad/releases/download/v#{version}/zockrad-darwin-#{arch}-#{version}.dmg"
   name "Zockrad"
